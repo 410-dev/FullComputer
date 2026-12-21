@@ -1,0 +1,17 @@
+[Unit]
+Description=Full Computer: NoHeadless gateway
+After=fc-init.service network-online.target
+Requires=fc-init.service
+PartOf=full-computer.target
+
+[Service]
+EnvironmentFile=-/etc/full-computer/env
+User=fcgateway
+ExecStart=/usr/local/lib/full-computer/run-gateway.sh
+Restart=always
+RestartSec=2
+StandardOutput=append:/var/log/full-computer/gateway.log
+StandardError=inherit
+
+[Install]
+WantedBy=full-computer.target

@@ -1,0 +1,3 @@
+[submodule "NoHeadlessMCP"]
+	path = NoHeadlessMCP
+	url = https://github.com/410-dev/NoHeadlessMCP.git

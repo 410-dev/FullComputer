@@ -1,0 +1,6 @@
+**/node_modules
+NoHeadlessMCP/packages/*/dist
+NoHeadlessMCP/.git
+NoHeadlessMCP/tests/.out
+.git
+.env

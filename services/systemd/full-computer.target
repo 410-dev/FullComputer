@@ -1,0 +1,6 @@
+[Unit]
+Description=Full Computer (desktop, Chrome, NoHeadless gateway, virtual computer server)
+Wants=fc-init.service fc-display.service fc-session.service fc-chrome.service fc-extsrv.service fc-gateway.service fc-vm.service fc-novnc.service fc-tunnel.service
+
+[Install]
+WantedBy=multi-user.target

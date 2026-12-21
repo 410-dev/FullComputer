@@ -1,0 +1,31 @@
+# Full Computer.  docker compose up -d --build   (first start prints the keys: docker compose logs computer)
+# Settings go in .env next to this file (see .env.example).
+services:
+  computer:
+    build:
+      context: .
+      args:
+        NNUI_VM_URL: ${NNUI_VM_URL:-https://raw.githubusercontent.com/410-dev/NeuralNetUI/2.0-devel/vm-agent/neuralnetui_vm.py}
+    image: full-computer:latest
+    container_name: full-computer
+    hostname: full-computer
+    restart: unless-stopped
+    shm_size: 2gb
+    environment:
+      TZ: ${TZ:-UTC}
+      FC_SCREEN: ${FC_SCREEN:-1440x900}
+      FC_PUBLIC_URLS: ${FC_PUBLIC_URLS:-}
+      CLOUDFLARE_TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+      FC_VM_KEY: ${FC_VM_KEY:-}
+      FC_CHROME_SANDBOX: ${FC_CHROME_SANDBOX:-auto}
+    ports:
+      # MCP (API keys), /vm (NeuralNetUI), /desktop (web desktop), /admin. Use a Tailscale IP to keep it on the tailnet.
+      - "${FC_PUBLISH:-127.0.0.1}:${FC_PORT:-7333}:7333"
+      # public listener (MCP + OAuth, /vm, /desktop) for Tailscale Funnel; Cloudflare Tunnel runs inside the container
+      - "127.0.0.1:${FC_PUBLIC_PORT:-7335}:7335"
+    volumes:
+      - home:/home/computer
+      - data:/var/lib/full-computer
+volumes:
+  home:
+  data:

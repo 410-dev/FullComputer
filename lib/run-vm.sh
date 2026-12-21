@@ -1,0 +1,9 @@
+#!/bin/bash
+# The NeuralNetUI virtual computer server (shell, files, screen, mouse, keyboard; browser = Chrome via NoHeadless).
+# Listens on 127.0.0.1 only: NeuralNetUI reaches it through the gateway at /vm, other clients through /mcp.
+. /usr/local/lib/full-computer/common.sh
+export NNUI_VM_KEY="$(cat "$FC_DATA/vm-key")" NNUI_VM_BIND=127.0.0.1 NNUI_VM_PORT="$FC_VM_PORT" NNUI_VM_HOME="$FC_DATA/vm" \
+  NNUI_VM_SHARED_USER="$FC_USER" NNUI_VM_BROWSER=noheadless NNUI_VM_NOHEAD_URL="http://127.0.0.1:$FC_PORT" \
+  NNUI_VM_NOHEAD_KEY_FILE="$FC_DATA/nohead-key"
+[ -n "${XAUTHORITY:-}" ] || unset XAUTHORITY
+exec python3 "$FC_LIB/neuralnetui_vm.py" --config "$FC_DATA/vm/config.json"

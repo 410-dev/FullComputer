@@ -1,0 +1,17 @@
+[Unit]
+Description=Full Computer: virtual screen (Xvnc)
+After=fc-init.service 
+Requires=fc-init.service
+PartOf=full-computer.target
+
+[Service]
+EnvironmentFile=-/etc/full-computer/env
+User=computer
+ExecStart=/usr/local/lib/full-computer/run-display.sh
+Restart=always
+RestartSec=2
+StandardOutput=append:/var/log/full-computer/display.log
+StandardError=inherit
+
+[Install]
+WantedBy=full-computer.target

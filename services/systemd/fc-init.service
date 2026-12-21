@@ -1,0 +1,15 @@
+[Unit]
+Description=Full Computer: setup (keys, extension, Chrome policy)
+After=network-online.target
+Wants=network-online.target
+PartOf=full-computer.target
+
+[Service]
+EnvironmentFile=-/etc/full-computer/env
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=/bin/mkdir -p /var/log/full-computer
+ExecStart=/usr/local/lib/full-computer/init.sh
+
+[Install]
+WantedBy=full-computer.target

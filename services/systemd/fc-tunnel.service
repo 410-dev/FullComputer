@@ -1,0 +1,17 @@
+[Unit]
+Description=Full Computer: Cloudflare Tunnel
+After=fc-init.service network-online.target
+Requires=fc-init.service
+PartOf=full-computer.target
+
+[Service]
+EnvironmentFile=-/etc/full-computer/env
+User=root
+ExecStart=/usr/local/lib/full-computer/run-tunnel.sh
+Restart=always
+RestartSec=2
+StandardOutput=append:/var/log/full-computer/tunnel.log
+StandardError=inherit
+
+[Install]
+WantedBy=full-computer.target

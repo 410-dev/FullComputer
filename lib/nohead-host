@@ -1,0 +1,4 @@
+#!/bin/sh
+# Native messaging host Chrome starts for the NoHeadless extension.
+. /usr/local/lib/full-computer/common.sh
+exec "$NODE" "$NOHEAD" native-host "$@"

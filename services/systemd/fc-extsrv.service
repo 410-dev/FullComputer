@@ -1,0 +1,17 @@
+[Unit]
+Description=Full Computer: extension update server
+After=fc-init.service 
+Requires=fc-init.service
+PartOf=full-computer.target
+
+[Service]
+EnvironmentFile=-/etc/full-computer/env
+User=fcgateway
+ExecStart=/usr/local/lib/full-computer/run-extsrv.sh
+Restart=always
+RestartSec=2
+StandardOutput=append:/var/log/full-computer/extsrv.log
+StandardError=inherit
+
+[Install]
+WantedBy=full-computer.target
