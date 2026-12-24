@@ -20,6 +20,10 @@ Everyone (NeuralNetUI, Claude, ChatGPT, people) shares one desktop user, `comput
 
 Runs on amd64 and arm64, including Docker on Apple Silicon.
 
+## From NeuralNetUI (easiest)
+
+In NeuralNetUI, open **Settings > Computer**, choose Full Computer and run the command it shows. That installs and connects it: the computer calls NeuralNetUI, so no port, tunnel, address or key is needed, and its desktop opens inside NeuralNetUI. The sections below are for installing by hand.
+
 ## Docker
 
 ```bash

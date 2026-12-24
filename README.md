@@ -32,6 +32,19 @@ AI가 사람처럼 쓰는 **데스크톱 컴퓨터**입니다. 가상 화면 위
 
 amd64와 arm64(Apple Silicon Docker 포함)를 지원합니다.
 
+## NeuralNetUI에서 설치 (가장 쉬움)
+
+NeuralNetUI의 **설정 > 컴퓨터**에서 Full Computer를 고르고 명령어를 복사해 실행하면 설치와 연결이 함께 끝납니다. 컴퓨터가 NeuralNetUI로 먼저 접속하므로 포트, 터널, 주소, 키가 필요 없어요. 웹 데스크톱도 NeuralNetUI 안에서 열립니다.
+
+이미 돌고 있는 Full Computer는 같은 화면의 일회용 코드로 연결합니다(NeuralNetUI 2.0의 가상 컴퓨터 서버 1.4.0 이상).
+
+```bash
+docker exec -it -e NNUI_VM_LINK_FILE=/var/lib/full-computer/link.json full-computer \
+  python3 /usr/local/lib/full-computer/neuralnetui_vm.py --join https://<NeuralNetUI 주소> --code XXXX-XXXX-XXXX --kind full
+```
+
+아래는 직접 설치하고 주소와 키로 쓰는 방법입니다.
+
 ## Docker로 실행
 
 ```bash
