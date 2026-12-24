@@ -25,7 +25,8 @@ AI가 사람처럼 쓰는 **데스크톱 컴퓨터**입니다. 가상 화면 위
 | 구성 요소 | 역할 |
 | --- | --- |
 | [NoHeadlessMCP](https://github.com/410-dev/NoHeadlessMCP) (서브모듈) | Chrome 확장과 네이티브 호스트로 실제 Chrome을 제어하고, 게이트웨이가 정문 역할을 합니다. 게이트웨이는 MCP, OAuth, API 키, 관리 UI를 맡고, 컴퓨터 도구를 합쳐 주고, `/vm`과 `/desktop`을 프록시합니다. |
-| NeuralNetUI `vm-agent/neuralnetui_vm.py` | 셸, 파일, 화면, 입력 도구를 제공해요. `NNUI_VM_BROWSER=noheadless`로 브라우저 도구를 이 컴퓨터의 Chrome에 연결하고, `NNUI_VM_SHARED_USER`로 작업 공간 하나를 모두가 함께 씁니다. |
+| NeuralNetUI `vm-agent/neuralnetui_vm.py` | 셸, 파일, 화면, 입력, 앱 조작(`desktop_*`) 도구를 제공해요. `NNUI_VM_BROWSER=noheadless`로 브라우저 도구를 이 컴퓨터의 Chrome에 연결하고, `NNUI_VM_SHARED_USER`로 작업 공간 하나를 모두가 함께 씁니다. |
+| [agent-desktop](https://github.com/vercel-labs/agent-desktop) | 접근성 트리(AT-SPI)로 데스크톱 앱의 버튼, 메뉴, 입력란을 읽고 조작해요. `install.sh`가 정해진 버전을 SHA-256으로 확인하고 설치합니다. |
 | TigerVNC(Xvnc), XFCE, noVNC | 가상 화면, 데스크톱, 웹 데스크톱을 맡아요. |
 | Google Chrome | 확장 프로그램은 Chrome 정책으로 강제 설치돼요. 확장 서명 키는 데이터 볼륨에 있어서, 이미지를 업데이트해도 확장 ID가 바뀌지 않습니다. |
 
@@ -110,6 +111,13 @@ docker exec -it full-computer runuser -u fcgateway -- env NOHEAD_DATA=/var/lib/f
 - 화면과 입력: `screen_capture`, `mouse`, `keyboard`
 
 화면과 입력 도구는 Chrome 창 밖의 앱과 대화상자까지 다룹니다.
+
+**데스크톱 앱(agent-desktop):**
+- 읽기: `desktop_list_apps`, `desktop_list_windows`, `desktop_list_surfaces`, `desktop_snapshot`, `desktop_find`, `desktop_get`, `desktop_wait`
+- 앱과 창: `desktop_launch`, `desktop_close_app`, `desktop_focus_window`
+- 조작: `desktop_click`, `desktop_right_click`, `desktop_set_value`, `desktop_type`, `desktop_select`, `desktop_check`, `desktop_uncheck`, `desktop_expand`, `desktop_collapse`, `desktop_scroll_to`
+
+`desktop_snapshot`이 창의 요소마다 `@s…:e5` 같은 번호를 붙이고, 나머지 도구는 그 번호로 조작합니다. 좌표가 필요 없고 마우스도 움직이지 않아요. Chrome 창은 이 목록에 나오지 않으니 브라우저 도구를 쓰고, 드래그나 단축키, 접근성을 지원하지 않는 앱은 화면과 입력 도구를 씁니다. 셸에서 `agent-desktop`을 직접 불러도 됩니다.
 
 ## 개발
 

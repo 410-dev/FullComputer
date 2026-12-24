@@ -14,6 +14,7 @@ Everyone (NeuralNetUI, Claude, ChatGPT, people) shares one desktop user, `comput
 | --- | --- |
 | [NoHeadlessMCP](https://github.com/410-dev/NoHeadlessMCP) (submodule) | Controls the real Chrome through its extension and native host. Its gateway is the front door: MCP, OAuth, API keys and an admin UI, with the computer's tools merged in and `/vm` and `/desktop` proxied. |
 | NeuralNetUI `vm-agent/neuralnetui_vm.py` | Shell, files, screen and input tools. `NNUI_VM_BROWSER=noheadless` puts its browser tools on this Chrome, and `NNUI_VM_SHARED_USER` makes one shared workspace. |
+| [agent-desktop](https://github.com/vercel-labs/agent-desktop) | Reads and operates desktop apps by element (buttons, menus, fields) through the accessibility tree: the `desktop_*` tools. Chrome is not covered; use the browser tools. |
 | TigerVNC (Xvnc), XFCE, noVNC | Virtual screen, desktop and web desktop. |
 | Google Chrome | The extension is force-installed by Chrome policy. Its signing key lives on the data volume, so the extension ID survives image updates. |
 

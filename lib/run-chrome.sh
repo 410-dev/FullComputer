@@ -2,7 +2,7 @@
 # Google Chrome on the desktop, with the NoHeadless extension (force-installed by policy). Restarted when closed.
 . /usr/local/lib/full-computer/common.sh
 wait_display || exit 1
-export HOME="$FC_HOME" USER="$FC_USER" XDG_RUNTIME_DIR="/tmp/runtime-$FC_USER"
+export HOME="$FC_HOME" USER="$FC_USER" XDG_RUNTIME_DIR="$FC_RUNTIME"
 mkdir -p "$XDG_RUNTIME_DIR" && chmod 700 "$XDG_RUNTIME_DIR"
 profile="$FC_HOME/.config/google-chrome"
 mkdir -p "$profile"

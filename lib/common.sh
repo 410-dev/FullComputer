@@ -13,6 +13,9 @@ FC_PORT=${FC_PORT:-7333}
 FC_PUBLIC_BIND=${FC_PUBLIC_BIND:-0.0.0.0}  # public listener (MCP + OAuth, /vm, /desktop) for Cloudflare Tunnel / Funnel
 FC_PUBLIC_PORT=${FC_PUBLIC_PORT:-7335}
 FC_VM_PORT=8765 FC_LINK_PORT=7334 FC_VNC_PORT=5900 FC_NOVNC_PORT=6080 FC_EXT_PORT=8766
+# the desktop session's runtime folder and D-Bus: a fixed address, so that other services (the virtual computer server's
+# shell and desktop_* tools) reach the same session and see its apps through the accessibility bus
+FC_RUNTIME="/tmp/runtime-$FC_USER" FC_BUS="unix:path=/tmp/runtime-$FC_USER/bus"
 NODE=${NODE:-$(command -v node || echo /usr/local/bin/node)}
 NOHEAD="$FC_LIB/nohead/nohead.mjs"
 export DISPLAY="$FC_DISPLAY" FC_DATA FC_USER FC_HOME

@@ -55,7 +55,7 @@ say "System packages"
 apt-get update -qq
 packages=(ca-certificates curl gnupg python3 sudo procps less nano git unzip xz-utils util-linux passwd locales tzdata
   tigervnc-standalone-server tigervnc-tools xfce4 xfce4-terminal thunar mousepad dbus-x11 x11-xserver-utils x11-utils
-  xdotool imagemagick fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji fonts-liberation novnc websockify ffmpeg)
+  at-spi2-core xdotool imagemagick fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji fonts-liberation novnc websockify ffmpeg)
 [ "$CONTAINER" = 1 ] && packages+=(supervisor)
 apt-get install -y -qq --no-install-recommends "${packages[@]}"
 # a computer nobody sits at should not lock its screen
@@ -82,6 +82,22 @@ if ! command -v cloudflared >/dev/null; then
   curl -fsSL "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-${ARCH}" -o /usr/local/bin/cloudflared
   chmod 755 /usr/local/bin/cloudflared
 fi
+say "agent-desktop (apps by element, through the accessibility tree)"
+# a fixed release, checked against its published SHA-256; to update, change the version and both sums (checksums.txt)
+AD_VERSION=1.4.1
+case "$ARCH" in
+  amd64) AD_TARGET=x86_64-unknown-linux-gnu AD_SHA256=c23fe4e4bcc59dc3775482a623c73c7984c62b2f8dd0ffdec0a92e6bebff6605 ;;
+  arm64) AD_TARGET=aarch64-unknown-linux-gnu AD_SHA256=f249f9fe0ed4018eca51803b10d59a97daf9187c18c86d6b7d395b39f7dadc06 ;;
+esac
+if ! agent-desktop version 2>/dev/null | grep -q "\"version\":\"$AD_VERSION\""; then
+  curl -fsSL "https://github.com/vercel-labs/agent-desktop/releases/download/v${AD_VERSION}/agent-desktop-v${AD_VERSION}-${AD_TARGET}.tar.gz" -o /tmp/agent-desktop.tar.gz
+  echo "$AD_SHA256  /tmp/agent-desktop.tar.gz" | sha256sum -c --quiet
+  # its clipboard helper has to stay beside the binary
+  install -d /opt/agent-desktop && tar -xzf /tmp/agent-desktop.tar.gz -C /opt/agent-desktop --no-same-owner
+  ln -sf /opt/agent-desktop/agent-desktop /usr/local/bin/agent-desktop
+  rm -f /tmp/agent-desktop.tar.gz
+fi
+agent-desktop version
 [ "$CONTAINER" = 1 ] && apt-get clean && rm -rf /var/lib/apt/lists/*
 fi
 [ "$APP" = 1 ] || exit 0
