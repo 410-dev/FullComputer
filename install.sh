@@ -181,5 +181,7 @@ if [ "$START" = 1 ]; then
   systemctl --no-pager --lines=0 status 'fc-*' | grep -E '^(●|  *Active)' || true
 fi
 say "Done"
+# installed from NeuralNetUI, the computer is connected without an address or key: nothing to copy
+[ -z "${FC_FROM_NEURALNETUI:-}" ] || exit 0
 cat /var/lib/full-computer/README 2>/dev/null || true
 journalctl -u fc-init.service --no-pager -n 6 -o cat 2>/dev/null | grep -E 'Admin key|NeuralNetUI' || true

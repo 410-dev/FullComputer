@@ -16,6 +16,8 @@ FC_HOME=$(getent passwd "$FC_USER" | cut -d: -f6)
 install -d -o "$FC_USER" -g "$FC_USER" "$FC_HOME" "$FC_HOME/Desktop" "$FC_HOME/Downloads" "$FC_HOME/.config" "$FC_HOME/.config/google-chrome" "$FC_HOME/.nohead"
 [ -f "$FC_HOME/.bashrc" ] || cp -r /etc/skel/. "$FC_HOME/" 2>/dev/null || true
 chown "$FC_USER:$FC_USER" "$FC_HOME"/.bashrc "$FC_HOME"/.profile 2>/dev/null || true
+# agent-desktop launches apps only when the user's runtime folder exists; without a login nobody makes it
+install -d -m 755 /run/user && install -d -m 700 -o "$FC_USER" -g "$FC_USER" "/run/user/$(id -u "$FC_USER")"
 
 # -- secrets
 install -d -m 755 "$FC_DATA"
